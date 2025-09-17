@@ -24,21 +24,7 @@
    <item row="1" column="0">
     <widget class="QWidget" name="widget" native="true">
      <layout class="QGridLayout" name="gridLayout">
-      <item row="0" column="5">
-       <widget class="QPushButton" name="pushButton_3">
-        <property name="text">
-         <string>删除</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="3">
-       <widget class="QPushButton" name="pushButton">
-        <property name="text">
-         <string>增加</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="8">
+      <item row="0" column="7">
        <spacer name="horizontalSpacer">
         <property name="orientation">
          <enum>Qt::Orientation::Horizontal</enum>
@@ -51,27 +37,27 @@
         </property>
        </spacer>
       </item>
+      <item row="0" column="3">
+       <widget class="QPushButton" name="btn_add">
+        <property name="text">
+         <string>增加</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QPushButton" name="btn_del">
+        <property name="text">
+         <string>删除</string>
+        </property>
+       </widget>
+      </item>
       <item row="0" column="2">
-       <widget class="QLineEdit" name="lineEdit"/>
-      </item>
-      <item row="0" column="7">
-       <widget class="QPushButton" name="pushButton_5">
-        <property name="text">
-         <string>图书借阅</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="4">
-       <widget class="QPushButton" name="pushButton_2">
-        <property name="text">
-         <string>修改</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="le_search"/>
       </item>
       <item row="0" column="6">
-       <widget class="QPushButton" name="pushButton_4">
+       <widget class="QPushButton" name="btn_get">
         <property name="text">
-         <string>图书归还</string>
+         <string>图书借阅</string>
         </property>
        </widget>
       </item>
@@ -82,6 +68,13 @@
         </property>
         <property name="alignment">
          <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <widget class="QPushButton" name="btn_update">
+        <property name="text">
+         <string>修改</string>
         </property>
        </widget>
       </item>

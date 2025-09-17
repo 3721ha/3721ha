@@ -2,10 +2,12 @@
 
 #include <QApplication>
 #include "dlg_login.h"
-
+#include "lib/sqlmgr.h"
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+    SqlMgr::getInstance()->init();
+    SqlMgr::getInstance()->getUsers();
     Dlg_Login dlg;
     int ret = dlg.exec();
 

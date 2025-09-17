@@ -29,10 +29,11 @@ public:
     QGridLayout *gridLayout_5;
     QWidget *widget;
     QGridLayout *gridLayout_4;
-    QSpacerItem *horizontalSpacer_4;
-    QLineEdit *lineEdit_4;
     QLabel *label_4;
-    QPushButton *pushButton_11;
+    QLineEdit *le_search;
+    QSpacerItem *horizontalSpacer_4;
+    QPushButton *btn_clear;
+    QPushButton *pushButton;
     QTableView *tableView;
     QLabel *label_5;
 
@@ -49,25 +50,30 @@ public:
         widget->setObjectName("widget");
         gridLayout_4 = new QGridLayout(widget);
         gridLayout_4->setObjectName("gridLayout_4");
-        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        gridLayout_4->addItem(horizontalSpacer_4, 0, 3, 1, 1);
-
-        lineEdit_4 = new QLineEdit(widget);
-        lineEdit_4->setObjectName("lineEdit_4");
-
-        gridLayout_4->addWidget(lineEdit_4, 0, 1, 1, 1);
-
         label_4 = new QLabel(widget);
         label_4->setObjectName("label_4");
         label_4->setAlignment(Qt::AlignmentFlag::AlignCenter);
 
         gridLayout_4->addWidget(label_4, 0, 0, 1, 1);
 
-        pushButton_11 = new QPushButton(widget);
-        pushButton_11->setObjectName("pushButton_11");
+        le_search = new QLineEdit(widget);
+        le_search->setObjectName("le_search");
 
-        gridLayout_4->addWidget(pushButton_11, 0, 2, 1, 1);
+        gridLayout_4->addWidget(le_search, 0, 1, 1, 1);
+
+        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        gridLayout_4->addItem(horizontalSpacer_4, 0, 4, 1, 1);
+
+        btn_clear = new QPushButton(widget);
+        btn_clear->setObjectName("btn_clear");
+
+        gridLayout_4->addWidget(btn_clear, 0, 2, 1, 1);
+
+        pushButton = new QPushButton(widget);
+        pushButton->setObjectName("pushButton");
+
+        gridLayout_4->addWidget(pushButton, 0, 3, 1, 1);
 
 
         gridLayout_5->addWidget(widget, 1, 0, 1, 1);
@@ -95,7 +101,9 @@ public:
     {
         Cell_Record->setWindowTitle(QCoreApplication::translate("Cell_Record", "Form", nullptr));
         label_4->setText(QCoreApplication::translate("Cell_Record", "\346\220\234\347\264\242", nullptr));
-        pushButton_11->setText(QCoreApplication::translate("Cell_Record", "\346\270\205\347\251\272\350\256\260\345\275\225", nullptr));
+        btn_clear->setText(QCoreApplication::translate("Cell_Record", "\346\270\205\347\251\272\350\256\260\345\275\225", nullptr));
+        pushButton->setText(QCoreApplication::translate("Cell_Record", "\345\275\222\350\277\230\351\200\211\344\270\255", nullptr));
+        pushButton->setProperty("name", QVariant(QCoreApplication::translate("Cell_Record", "btn", nullptr)));
         label_5->setText(QCoreApplication::translate("Cell_Record", "Qt\345\233\276\344\271\246\347\256\241\347\220\206\347\263\273\347\273\237/\345\200\237\351\230\205\350\256\260\345\275\225", nullptr));
     } // retranslateUi
 

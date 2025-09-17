@@ -39,6 +39,7 @@ void Cell_Main::initPage()
         }
 
     }
+    m_userPage->initPage();
 }
 
 void Cell_Main::dealMenu()
@@ -48,16 +49,19 @@ void Cell_Main::dealMenu()
     {
         if("btn_user" == str)
         {
+            m_userPage->initPage();
             ui->stackedWidget->setCurrentIndex(0);
             break;
         }
         if("btn_book" == str)
         {
+            m_bookPage->initPage();
             ui->stackedWidget->setCurrentIndex(1);
             break;
         }
         if("btn_history" == str)
         {
+            m_recordPage->initPage();
             ui->stackedWidget->setCurrentIndex(2);
             break;
         }

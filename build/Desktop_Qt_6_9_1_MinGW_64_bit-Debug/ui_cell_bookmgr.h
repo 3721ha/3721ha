@@ -29,14 +29,13 @@ public:
     QLabel *label_2;
     QWidget *widget;
     QGridLayout *gridLayout;
-    QPushButton *pushButton_3;
-    QPushButton *pushButton;
     QSpacerItem *horizontalSpacer;
-    QLineEdit *lineEdit;
-    QPushButton *pushButton_5;
-    QPushButton *pushButton_2;
-    QPushButton *pushButton_4;
+    QPushButton *btn_add;
+    QPushButton *btn_del;
+    QLineEdit *le_search;
+    QPushButton *btn_get;
     QLabel *label;
+    QPushButton *btn_update;
     QTableView *tableView;
 
     void setupUi(QWidget *Cell_BookMgr)
@@ -55,45 +54,40 @@ public:
         widget->setObjectName("widget");
         gridLayout = new QGridLayout(widget);
         gridLayout->setObjectName("gridLayout");
-        pushButton_3 = new QPushButton(widget);
-        pushButton_3->setObjectName("pushButton_3");
-
-        gridLayout->addWidget(pushButton_3, 0, 5, 1, 1);
-
-        pushButton = new QPushButton(widget);
-        pushButton->setObjectName("pushButton");
-
-        gridLayout->addWidget(pushButton, 0, 3, 1, 1);
-
         horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
-        gridLayout->addItem(horizontalSpacer, 0, 8, 1, 1);
+        gridLayout->addItem(horizontalSpacer, 0, 7, 1, 1);
 
-        lineEdit = new QLineEdit(widget);
-        lineEdit->setObjectName("lineEdit");
+        btn_add = new QPushButton(widget);
+        btn_add->setObjectName("btn_add");
 
-        gridLayout->addWidget(lineEdit, 0, 2, 1, 1);
+        gridLayout->addWidget(btn_add, 0, 3, 1, 1);
 
-        pushButton_5 = new QPushButton(widget);
-        pushButton_5->setObjectName("pushButton_5");
+        btn_del = new QPushButton(widget);
+        btn_del->setObjectName("btn_del");
 
-        gridLayout->addWidget(pushButton_5, 0, 7, 1, 1);
+        gridLayout->addWidget(btn_del, 0, 5, 1, 1);
 
-        pushButton_2 = new QPushButton(widget);
-        pushButton_2->setObjectName("pushButton_2");
+        le_search = new QLineEdit(widget);
+        le_search->setObjectName("le_search");
 
-        gridLayout->addWidget(pushButton_2, 0, 4, 1, 1);
+        gridLayout->addWidget(le_search, 0, 2, 1, 1);
 
-        pushButton_4 = new QPushButton(widget);
-        pushButton_4->setObjectName("pushButton_4");
+        btn_get = new QPushButton(widget);
+        btn_get->setObjectName("btn_get");
 
-        gridLayout->addWidget(pushButton_4, 0, 6, 1, 1);
+        gridLayout->addWidget(btn_get, 0, 6, 1, 1);
 
         label = new QLabel(widget);
         label->setObjectName("label");
         label->setAlignment(Qt::AlignmentFlag::AlignCenter);
 
         gridLayout->addWidget(label, 0, 1, 1, 1);
+
+        btn_update = new QPushButton(widget);
+        btn_update->setObjectName("btn_update");
+
+        gridLayout->addWidget(btn_update, 0, 4, 1, 1);
 
 
         gridLayout_2->addWidget(widget, 1, 0, 1, 1);
@@ -113,12 +107,11 @@ public:
     {
         Cell_BookMgr->setWindowTitle(QCoreApplication::translate("Cell_BookMgr", "Form", nullptr));
         label_2->setText(QCoreApplication::translate("Cell_BookMgr", "Qt\345\233\276\344\271\246\347\256\241\347\220\206\347\263\273\347\273\237/\345\233\276\344\271\246\347\256\241\347\220\206", nullptr));
-        pushButton_3->setText(QCoreApplication::translate("Cell_BookMgr", "\345\210\240\351\231\244", nullptr));
-        pushButton->setText(QCoreApplication::translate("Cell_BookMgr", "\345\242\236\345\212\240", nullptr));
-        pushButton_5->setText(QCoreApplication::translate("Cell_BookMgr", "\345\233\276\344\271\246\345\200\237\351\230\205", nullptr));
-        pushButton_2->setText(QCoreApplication::translate("Cell_BookMgr", "\344\277\256\346\224\271", nullptr));
-        pushButton_4->setText(QCoreApplication::translate("Cell_BookMgr", "\345\233\276\344\271\246\345\275\222\350\277\230", nullptr));
+        btn_add->setText(QCoreApplication::translate("Cell_BookMgr", "\345\242\236\345\212\240", nullptr));
+        btn_del->setText(QCoreApplication::translate("Cell_BookMgr", "\345\210\240\351\231\244", nullptr));
+        btn_get->setText(QCoreApplication::translate("Cell_BookMgr", "\345\233\276\344\271\246\345\200\237\351\230\205", nullptr));
         label->setText(QCoreApplication::translate("Cell_BookMgr", "\346\220\234\347\264\242", nullptr));
+        btn_update->setText(QCoreApplication::translate("Cell_BookMgr", "\344\277\256\346\224\271", nullptr));
     } // retranslateUi
 
 };

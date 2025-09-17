@@ -30,9 +30,9 @@ public:
     QWidget *widget;
     QHBoxLayout *horizontalLayout;
     QLabel *label;
-    QLineEdit *lineEdit;
-    QPushButton *pushButton;
-    QPushButton *pushButton_2;
+    QLineEdit *le_search;
+    QPushButton *btn_import;
+    QPushButton *btn_del;
     QSpacerItem *horizontalSpacer;
     QTableView *tableView;
     QLabel *label_2;
@@ -54,20 +54,20 @@ public:
 
         horizontalLayout->addWidget(label);
 
-        lineEdit = new QLineEdit(widget);
-        lineEdit->setObjectName("lineEdit");
+        le_search = new QLineEdit(widget);
+        le_search->setObjectName("le_search");
 
-        horizontalLayout->addWidget(lineEdit);
+        horizontalLayout->addWidget(le_search);
 
-        pushButton = new QPushButton(widget);
-        pushButton->setObjectName("pushButton");
+        btn_import = new QPushButton(widget);
+        btn_import->setObjectName("btn_import");
 
-        horizontalLayout->addWidget(pushButton);
+        horizontalLayout->addWidget(btn_import);
 
-        pushButton_2 = new QPushButton(widget);
-        pushButton_2->setObjectName("pushButton_2");
+        btn_del = new QPushButton(widget);
+        btn_del->setObjectName("btn_del");
 
-        horizontalLayout->addWidget(pushButton_2);
+        horizontalLayout->addWidget(btn_del);
 
         horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
 
@@ -96,8 +96,8 @@ public:
     {
         Cell_UserMgr->setWindowTitle(QCoreApplication::translate("Cell_UserMgr", "Form", nullptr));
         label->setText(QCoreApplication::translate("Cell_UserMgr", "\346\220\234\347\264\242", nullptr));
-        pushButton->setText(QCoreApplication::translate("Cell_UserMgr", "\347\224\250\346\210\267\345\257\274\345\205\245", nullptr));
-        pushButton_2->setText(QCoreApplication::translate("Cell_UserMgr", "\347\224\250\346\210\267\345\210\240\351\231\244", nullptr));
+        btn_import->setText(QCoreApplication::translate("Cell_UserMgr", "\347\224\250\346\210\267\345\257\274\345\205\245", nullptr));
+        btn_del->setText(QCoreApplication::translate("Cell_UserMgr", "\347\224\250\346\210\267\345\210\240\351\231\244", nullptr));
         label_2->setText(QCoreApplication::translate("Cell_UserMgr", "Qt\345\233\276\344\271\246\347\256\241\347\220\206\347\263\273\347\273\237/\347\224\250\346\210\267\347\256\241\347\220\206", nullptr));
     } // retranslateUi
 

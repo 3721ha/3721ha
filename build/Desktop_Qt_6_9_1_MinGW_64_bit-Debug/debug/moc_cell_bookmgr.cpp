@@ -38,10 +38,32 @@ template <> constexpr inline auto Cell_BookMgr::qt_create_metaobjectdata<qt_meta
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "Cell_BookMgr"
+        "Cell_BookMgr",
+        "on_btn_add_clicked",
+        "",
+        "on_btn_bk_clicked",
+        "on_btn_del_clicked",
+        "on_btn_get_clicked",
+        "on_btn_update_clicked",
+        "on_le_search_textChanged",
+        "arg1"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Slot 'on_btn_add_clicked'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_bk_clicked'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_del_clicked'
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_get_clicked'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_update_clicked'
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_le_search_textChanged'
+        QtMocHelpers::SlotData<void(const QString &)>(7, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 8 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -63,10 +85,17 @@ Q_CONSTINIT const QMetaObject Cell_BookMgr::staticMetaObject = { {
 void Cell_BookMgr::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<Cell_BookMgr *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->on_btn_add_clicked(); break;
+        case 1: _t->on_btn_bk_clicked(); break;
+        case 2: _t->on_btn_del_clicked(); break;
+        case 3: _t->on_btn_get_clicked(); break;
+        case 4: _t->on_btn_update_clicked(); break;
+        case 5: _t->on_le_search_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        default: ;
+        }
+    }
 }
 
 const QMetaObject *Cell_BookMgr::metaObject() const
@@ -85,6 +114,18 @@ void *Cell_BookMgr::qt_metacast(const char *_clname)
 int Cell_BookMgr::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 6)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 6;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 6)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 6;
+    }
     return _id;
 }
 QT_WARNING_POP

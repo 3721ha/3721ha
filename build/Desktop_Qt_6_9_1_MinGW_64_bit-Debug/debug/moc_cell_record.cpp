@@ -38,10 +38,23 @@ template <> constexpr inline auto Cell_Record::qt_create_metaobjectdata<qt_meta_
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "Cell_Record"
+        "Cell_Record",
+        "on_btn_clear_clicked",
+        "",
+        "on_le_search_textChanged",
+        "arg1",
+        "on_pushButton_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Slot 'on_btn_clear_clicked'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_le_search_textChanged'
+        QtMocHelpers::SlotData<void(const QString &)>(3, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
+        }}),
+        // Slot 'on_pushButton_clicked'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -63,10 +76,14 @@ Q_CONSTINIT const QMetaObject Cell_Record::staticMetaObject = { {
 void Cell_Record::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<Cell_Record *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->on_btn_clear_clicked(); break;
+        case 1: _t->on_le_search_textChanged((*reinterpret_cast< std::add_pointer_t<QString>>(_a[1]))); break;
+        case 2: _t->on_pushButton_clicked(); break;
+        default: ;
+        }
+    }
 }
 
 const QMetaObject *Cell_Record::metaObject() const
@@ -85,6 +102,18 @@ void *Cell_Record::qt_metacast(const char *_clname)
 int Cell_Record::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 3)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 3;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 3)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 3;
+    }
     return _id;
 }
 QT_WARNING_POP
