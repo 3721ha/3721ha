@@ -48,7 +48,9 @@ void Cell_Record::on_btn_clear_clicked()
 
 void Cell_Record::on_le_search_textChanged(const QString &arg1)
 {
-    initPage(arg1);
+        QString strCond = QString("where ISBN like '%%1%' or userid like '%%1%' or type1 like '%%1%' or type2 like '%%1%' or type3 like '%%1%'").arg(arg1);
+        initPage(strCond);
+
 }
 
 
@@ -59,7 +61,7 @@ void Cell_Record::on_pushButton_clicked()
     {
         return;
     }
-    auto ISBN = m_model.item(r,4)->text();
+    auto ISBN = m_model.item(r,2)->text();
 
     Dlg_BookGS dlg;
     dlg.setType(true);

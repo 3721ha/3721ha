@@ -221,20 +221,18 @@ QString SqlMgr::delBook(QString strISBN)
 
 QString SqlMgr::returnbook(QString strUserId, QString strBookId)
 {
+    qDebug() << "进入returnbook，用户ID：" << strUserId << "，图书ID：" << strBookId;
     //实现图书归还
     QSqlQuery q(m_db);
-    QString strSql = QString("update book set cnt = cnt+1 where ISBN=%1;").arg(strBookId);
+    QString strSql = QString("update book set count = count+1 where ISBN='%1'").arg(strBookId);
     bool ret = q.exec(strSql);
     if(!ret)
     {
         qDebug()<<q.lastError().text();
     }
-    strSql = QString("delete from record where ISBN =%1 and userid =%2").arg(strBookId).arg(strUserId);
+
+    strSql = QString("delete from record where ISBN ='%1' and userid ='%2'").arg(strBookId).arg(strUserId);
     ret = q.exec(strSql);
-    if(!ret)
-    {
-        qDebug()<<q.lastError().text();
-    }
     return QString("");
 
 }
@@ -243,7 +241,7 @@ QString SqlMgr::borrowbook(QString strUserId, QString strBookId)
 {
     //实现图书借阅
      QSqlQuery q(m_db);
-     QString strSql = QString("update book set count = count-1 where ISBN='%1';").arg(strBookId);
+     QString strSql = QString("update book set count = count-1 where ISBN='%1'").arg(strBookId);
      bool ret = q.exec(strSql);
      if(!ret)
      {
@@ -255,10 +253,6 @@ QString SqlMgr::borrowbook(QString strUserId, QString strBookId)
                                 .arg(QDateTime::currentSecsSinceEpoch())
                                 .arg(QDateTime::currentSecsSinceEpoch()+3600*24*10);
      ret = q.exec(strSql);
-     if(!ret)
-     {
-         qDebug()<<q.lastError().text();
-     }
      return QString("");
 }
 
@@ -295,7 +289,7 @@ QVector<QStringList> SqlMgr::getRecord(QString strCondition)
 void SqlMgr::clearRecord()
 {
     QSqlQuery q(m_db);
-    QString strSql = QString("delete from book");
+    QString strSql = QString("delete from record");
     bool ret = q.exec(strSql);
     if(!ret)
     {

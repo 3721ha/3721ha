@@ -27,6 +27,7 @@ void Dlg_BookGS::setBookId(QString ISBN)
 
 void Dlg_BookGS::on_btn_get_clicked()
 {
+    qDebug() << "进入on_btn_get_clicked";
     do
     {
         auto strName = ui->le_user->text();
